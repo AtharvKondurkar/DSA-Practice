@@ -1,0 +1,46 @@
+
+class Solution {
+public:
+
+    void solve(int index, vector<int>& candidates, int target,
+               vector<int>& current, vector<vector<int>>& ans) {
+
+        // Base case: target becomes 0
+        if (target == 0) {
+            ans.push_back(current);
+            return;
+        }
+
+        // Base case: all candidates have been considered
+        if (index == candidates.size()) {
+            return;
+        }
+
+        // PICK: if current element is smaller than or equal to target
+        if (candidates[index] <= target) {
+
+            current.push_back(candidates[index]);
+
+            // Same index because we can reuse elements
+            solve(index, candidates, target - candidates[index],
+                  current, ans);
+
+            // Backtrack: remove the picked element
+            current.pop_back();
+        }
+
+        // NOT PICK: move to the next element
+        solve(index + 1, candidates, target, current, ans);
+    }
+
+
+    vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
+
+        vector<vector<int>> ans;
+        vector<int> current;
+
+        solve(0, candidates, target, current, ans);
+
+        return ans;
+    }
+};
